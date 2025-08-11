@@ -2,7 +2,7 @@ from datetime import date
 
 from sqlalchemy.orm import Session, joinedload
 
-from models import League, Performace, Player, Team
+from app.models.models import League, Performace, Player, Team
 
 
 def get_player(db: Session, player_id: int):

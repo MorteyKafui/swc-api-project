@@ -1,7 +1,9 @@
-from sqlalchemy import Date, ForeignKey
+from datetime import date
+
+from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from database import Base
+from app.database import Base
 
 
 class Player(Base):
@@ -12,10 +14,10 @@ class Player(Base):
     first_name: Mapped[str]
     last_name: Mapped[str]
     position: Mapped[str]
-    last_changed_date: Mapped[Date]
+    last_changed_date: Mapped[date]
 
-    performances: Mapped["Performace"] = relationship("Performace", back_populates="player")
-    teams: Mapped["Team"] = relationship("Team", secondary="team_player", back_populates="players")
+    performances: Mapped[list["Performace"]] = relationship("Performace", back_populates="player")
+    teams: Mapped[list["Team"]] = relationship("Team", secondary="team_player", back_populates="players")
 
 
 class Performace(Base):
@@ -24,10 +26,10 @@ class Performace(Base):
     performance_id: Mapped[int] = mapped_column(primary_key=True, index=True)
     week_number: Mapped[str]
     fantasy_points: Mapped[float]
-    last_changed_date: Mapped[Date]
+    last_changed_date: Mapped[date]
 
     player_id: Mapped[int] = mapped_column(ForeignKey("player.player_id"))
-    player: Mapped["Player"] = relationship("Player", back_populates="performaces")
+    player: Mapped["Player"] = relationship("Player", back_populates="performances")
 
 
 class League(Base):
@@ -36,9 +38,9 @@ class League(Base):
     league_id: Mapped[int] = mapped_column(primary_key=True, index=True)
     league_name: Mapped[str]
     scoring_type: Mapped[str]
-    last_changed_date: Mapped[Date]
+    last_changed_date: Mapped[date]
 
-    teams: Mapped["Team"] = relationship("Team", back_populates="league")
+    teams: Mapped[list["Team"]] = relationship("Team", back_populates="league")
 
 
 class Team(Base):
@@ -46,11 +48,11 @@ class Team(Base):
 
     team_id: Mapped[int] = mapped_column(primary_key=True, index=True)
     team_name: Mapped[str]
-    last_changed_date: Mapped[Date]
+    last_changed_date: Mapped[date]
 
     league_id: Mapped[int] = mapped_column(ForeignKey("league.league_id"))
     league: Mapped["League"] = relationship("League", back_populates="teams")
-    players: Mapped["Player"] = relationship("Player", secondary="team_player", back_populates="teams")
+    players: Mapped[list["Player"]] = relationship("Player", secondary="team_player", back_populates="teams")
 
 
 class TeamPlayer(Base):
@@ -58,4 +60,4 @@ class TeamPlayer(Base):
 
     team_id: Mapped[int] = mapped_column(ForeignKey("team.team_id"), primary_key=True, index=True)
     player_id: Mapped[int] = mapped_column(ForeignKey("player.player_id"), primary_key=True, index=True)
-    last_changed_date: Mapped[Date]
+    last_changed_date: Mapped[date]

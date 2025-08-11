@@ -7,5 +7,6 @@ requires-python = ">=3.13"
 dependencies = [
     "fastapi[all]>=0.116.1",
     "httpx>=0.28.1",
+    "scalar-fastapi>=1.2.3",
     "sqlalchemy>=2.0.42",
 ]
