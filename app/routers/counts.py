@@ -5,7 +5,7 @@ from app.routers.players import get_db
 from app.schemas.schemas import Counts
 from app.services.crud import get_league_count, get_player_count, get_team_count
 
-router = APIRouter(prefix="/counts", tags=["Counts"])
+router = APIRouter(prefix="/counts", tags=["Analytics"])
 
 
 @router.get("/", response_model=Counts)

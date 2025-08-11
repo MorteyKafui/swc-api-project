@@ -7,7 +7,7 @@ from app.routers.players import get_db
 from app.schemas.schemas import Performance
 from app.services.crud import get_performances
 
-router = APIRouter(prefix="/performances", tags=["Performances"])
+router = APIRouter(prefix="/performances", tags=["Scoring"])
 
 
 @router.get("/", response_model=list[Performance])

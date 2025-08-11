@@ -7,7 +7,7 @@ from app.routers.players import get_db
 from app.schemas.schemas import Team
 from app.services.crud import get_teams
 
-router = APIRouter(prefix="/teams", tags=["Teams"])
+router = APIRouter(prefix="/teams", tags=["Membership"])
 
 
 @router.get("/v0/teams/", response_model=list[Team])
